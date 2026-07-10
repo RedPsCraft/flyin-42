@@ -1,0 +1,290 @@
+# ===================================================================
+# THE 16-BIT CYBER SPACESHIP - Map Pixel Art Géante
+# ===================================================================
+
+nb_drones: 80
+
+# Points d'entrée (Les réacteurs en bas) et de sortie (Le canon laser en haut)
+start_hub: REACTEUR_CENTRAL 7 0 [color=green max_drones=80]
+end_hub: CANON_LASER 7 14 [color=yellow max_drones=80]
+
+# --- RANGÉE 1 : Les Flammes des Réacteurs (Y=1) ---
+hub: r_flam_g2 5 1 [zone=normal color=red max_drones=5]
+hub: r_flam_g1 6 1 [zone=normal color=red max_drones=5]
+hub: r_flam_d1 8 1 [zone=normal color=red max_drones=5]
+hub: r_flam_d2 9 1 [zone=normal color=red max_drones=5]
+
+# --- RANGÉE 2 : Base des Moteurs (Y=2) ---
+hub: mot_g3 4 2 [zone=normal color=gray max_drones=5]
+hub: mot_g2 5 2 [zone=normal color=blue max_drones=5]
+hub: mot_g1 6 2 [zone=normal color=blue max_drones=5]
+hub: mot_c  7 2 [zone=normal color=gray max_drones=5]
+hub: mot_d1 8 2 [zone=normal color=blue max_drones=5]
+hub: mot_d2 9 2 [zone=normal color=blue max_drones=5]
+hub: mot_d3 10 2 [zone=normal color=gray max_drones=5]
+
+# --- RANGÉE 3 : Bas des Ailes et Coque (Y=3) ---
+hub: ail_b_g4 3 3 [zone=normal color=cyan max_drones=5]
+hub: ail_b_g3 4 3 [zone=normal color=blue max_drones=5]
+hub: coq_b_g2 5 3 [zone=normal color=gray max_drones=5]
+hub: coq_b_g1 6 3 [zone=normal color=gray max_drones=5]
+hub: coq_b_c  7 3 [zone=normal color=gray max_drones=5]
+hub: coq_b_d1 8 3 [zone=normal color=gray max_drones=5]
+hub: coq_b_d2 9 3 [zone=normal color=gray max_drones=5]
+hub: ail_b_d3 10 3 [zone=normal color=blue max_drones=5]
+hub: ail_b_d4 11 3 [zone=normal color=cyan max_drones=5]
+
+# --- RANGÉE 4 : Extension des Ailes (Y=4) ---
+hub: ail_m_g5 2 4 [zone=normal color=cyan max_drones=5]
+hub: ail_m_g4 3 4 [zone=normal color=cyan max_drones=5]
+hub: ail_m_g3 4 4 [zone=normal color=blue max_drones=5]
+hub: coq_m_g2 5 4 [zone=normal color=gray max_drones=5]
+hub: coq_m_g1 6 4 [zone=normal color=gray max_drones=5]
+hub: coq_m_c  7 4 [zone=normal color=gray max_drones=5]
+hub: coq_m_d1 8 4 [zone=normal color=gray max_drones=5]
+hub: coq_m_d2 9 4 [zone=normal color=gray max_drones=5]
+hub: ail_m_d3 10 4 [zone=normal color=blue max_drones=5]
+hub: ail_m_d4 11 4 [zone=normal color=cyan max_drones=5]
+hub: ail_m_d5 12 4 [zone=normal color=cyan max_drones=5]
+
+# --- RANGÉE 5 : Pointes des Ailes (Y=5) ---
+hub: pte_ail_g6 1 5 [zone=normal color=magenta max_drones=3]
+hub: pte_ail_g5 2 5 [zone=normal color=cyan max_drones=5]
+hub: pte_ail_g4 3 5 [zone=normal color=cyan max_drones=5]
+hub: coq_h_g3 4 5 [zone=normal color=blue max_drones=5]
+hub: coq_h_g2 5 5 [zone=normal color=gray max_drones=5]
+hub: coq_h_g1 6 5 [zone=normal color=gray max_drones=5]
+hub: coq_h_c  7 5 [zone=normal color=gray max_drones=5]
+hub: coq_h_d1 8 5 [zone=normal color=gray max_drones=5]
+hub: coq_h_d2 9 5 [zone=normal color=gray max_drones=5]
+hub: coq_h_d3 10 5 [zone=normal color=blue max_drones=5]
+hub: pte_ail_d4 11 5 [zone=normal color=cyan max_drones=5]
+hub: pte_ail_d5 12 5 [zone=normal color=cyan max_drones=5]
+hub: pte_ail_d6 13 5 [zone=normal color=magenta max_drones=3]
+
+# --- RANGÉE 6 : Canons d'Ailes (Y=6) ---
+hub: can_ail_g6 1 6 [zone=normal color=yellow max_drones=3]
+hub: body_g5 2 6 [zone=normal color=cyan max_drones=5]
+hub: body_g4 3 6 [zone=normal color=blue max_drones=5]
+hub: body_g3 4 6 [zone=normal color=blue max_drones=5]
+hub: body_g2 5 6 [zone=normal color=gray max_drones=5]
+hub: body_g1 6 6 [zone=normal color=gray max_drones=5]
+hub: body_c  7 6 [zone=normal color=gray max_drones=5]
+hub: body_d1 8 6 [zone=normal color=gray max_drones=5]
+hub: body_d2 9 6 [zone=normal color=gray max_drones=5]
+hub: body_d3 10 6 [zone=normal color=blue max_drones=5]
+hub: body_d4 11 6 [zone=normal color=blue max_drones=5]
+hub: body_d5 12 6 [zone=normal color=cyan max_drones=5]
+hub: can_ail_d6 13 6 [zone=normal color=yellow max_drones=3]
+
+# --- RANGÉE 7 : Réduction de la Coque (Y=7) ---
+hub: can_f_g6 1 7 [zone=normal color=red max_drones=2]
+hub: mid_g4 3 7 [zone=normal color=blue max_drones=5]
+hub: mid_g3 4 7 [zone=normal color=blue max_drones=5]
+hub: mid_g2 5 7 [zone=normal color=gray max_drones=5]
+hub: mid_g1 6 7 [zone=normal color=gray max_drones=5]
+hub: mid_c  7 7 [zone=normal color=gray max_drones=5]
+hub: mid_d1 8 7 [zone=normal color=gray max_drones=5]
+hub: mid_d2 9 7 [zone=normal color=gray max_drones=5]
+hub: mid_d3 10 7 [zone=normal color=blue max_drones=5]
+hub: mid_d4 11 7 [zone=normal color=blue max_drones=5]
+hub: can_f_d6 13 7 [zone=normal color=red max_drones=2]
+
+# --- RANGÉE 8 : Début du Cockpit (Y=8) ---
+hub: cock_b_g3 4 8 [zone=normal color=blue max_drones=5]
+hub: cock_b_g2 5 8 [zone=normal color=cyan max_drones=5]
+hub: cock_b_g1 6 8 [zone=normal color=cyan max_drones=5]
+hub: cock_b_c  7 8 [zone=normal color=cyan max_drones=5]
+hub: cock_b_d1 8 8 [zone=normal color=cyan max_drones=5]
+hub: cock_b_d2 9 8 [zone=normal color=cyan max_drones=5]
+hub: cock_b_d3 10 8 [zone=normal color=blue max_drones=5]
+
+# --- RANGÉE 9 : Cœur du Cockpit Néon (Y=9) ---
+hub: cock_m_g2 5 9 [zone=normal color=cyan max_drones=5]
+hub: cock_m_g1 6 9 [zone=normal color=magenta max_drones=3] # Noyau d'énergie du vaisseau
+hub: cock_m_c  7 9 [zone=normal color=magenta max_drones=3]
+hub: cock_m_d1 8 9 [zone=normal color=magenta max_drones=3]
+hub: cock_m_d2 9 9 [zone=normal color=cyan max_drones=5]
+
+# --- RANGÉE 10 : Nez du Vaisseau (Y=10) ---
+hub: nez_b_g2 5 10 [zone=normal color=blue max_drones=4]
+hub: nez_b_g1 6 10 [zone=normal color=gray max_drones=5]
+hub: nez_b_c  7 10 [zone=normal color=gray max_drones=5]
+hub: nez_b_d1 8 10 [zone=normal color=gray max_drones=5]
+hub: nez_b_d2 9 10 [zone=normal color=blue max_drones=4]
+
+# --- RANGÉE 11 : Affinement de la Pointe (Y=11) ---
+hub: nez_m_g1 6 11 [zone=normal color=gray max_drones=4]
+hub: nez_m_c  7 11 [zone=normal color=gray max_drones=5]
+hub: nez_m_d1 8 11 [zone=normal color=gray max_drones=4]
+
+# --- RANGÉE 12 : Base du Canon supérieur (Y=12) ---
+hub: nez_h_c  7 12 [zone=normal color=blue max_drones=4]
+
+# --- RANGÉE 13 : Canon Supérieur Étroit (Y=13) ---
+hub: charge_laser 7 13 [zone=restricted color=purple max_drones=2]
+
+
+# ===================================================================
+# MAILLAGE EXTENSIF DES CONNEXIONS (Le squelette de l'animation)
+# ===================================================================
+
+# 1. Branchements des réacteurs (Entrée des fluides)
+connection: REACTEUR_CENTRAL-mot_c
+connection: REACTEUR_CENTRAL-mot_g1
+connection: REACTEUR_CENTRAL-mot_d1
+connection: r_flam_g2-mot_g2
+connection: r_flam_g1-mot_g1
+connection: r_flam_d1-mot_d1
+connection: r_flam_d2-mot_d2
+connection: mot_g3-mot_g2
+connection: mot_d3-mot_d2
+
+# 2. Maillage horizontal et vertical de la base (Y=2 à Y=3)
+connection: mot_g3-ail_b_g3
+connection: mot_g2-coq_b_g2
+connection: mot_g1-coq_b_g1
+connection: mot_c-coq_b_c
+connection: mot_d1-coq_b_d1
+connection: mot_d2-coq_b_d2
+connection: mot_d3-ail_b_d3
+
+# Liaisons horizontales de la ligne 3
+connection: ail_b_g4-ail_b_g3
+connection: ail_b_g3-coq_b_g2
+connection: coq_b_g2-coq_b_g1
+connection: coq_b_g1-coq_b_c
+connection: coq_b_c-coq_b_d1
+connection: coq_b_d1-coq_b_d2
+connection: coq_b_d2-ail_b_d3
+connection: ail_b_d3-ail_b_d4
+
+# 3. Montée vers la ligne 4 (Ailes larges)
+connection: ail_b_g4-ail_m_g5
+connection: ail_b_g4-ail_m_g4
+connection: ail_b_g3-ail_m_g3
+connection: coq_b_g2-coq_m_g2
+connection: coq_b_g1-coq_m_g1
+connection: coq_b_c-coq_m_c
+connection: coq_b_d1-coq_m_d1
+connection: coq_b_d2-coq_m_d2
+connection: ail_b_d3-ail_m_d3
+connection: ail_b_d4-ail_m_d4
+connection: ail_b_d4-ail_m_d5
+
+# Liaisons horizontales ligne 4
+connection: ail_m_g5-ail_m_g4
+connection: ail_m_g4-ail_m_g3
+connection: ail_m_g3-coq_m_g2
+connection: coq_m_g2-coq_m_g1
+connection: coq_m_g1-coq_m_c
+connection: coq_m_c-coq_m_d1
+connection: coq_m_d1-coq_m_d2
+connection: coq_m_d2-ail_m_d3
+connection: ail_m_d3-ail_m_d4
+connection: ail_m_d4-ail_m_d5
+
+# 4. Montée vers la ligne 5 (Pointes d'ailes extrêmes)
+connection: ail_m_g5-pte_ail_g6
+connection: ail_m_g5-pte_ail_g5
+connection: ail_m_g4-pte_ail_g4
+connection: ail_m_g3-coq_h_g3
+connection: coq_m_g2-coq_h_g2
+connection: coq_m_g1-coq_h_g1
+connection: coq_m_c-coq_h_c
+connection: coq_m_d1-coq_h_d1
+connection: coq_m_d2-coq_h_d2
+connection: ail_m_d3-coq_h_d3
+connection: ail_m_d4-pte_ail_d4
+connection: ail_m_d5-pte_ail_d5
+connection: ail_m_d5-pte_ail_d6
+
+# Liaisons horizontales ligne 5
+connection: pte_ail_g6-pte_ail_g5
+connection: pte_ail_g5-pte_ail_g4
+connection: pte_ail_g4-coq_h_g3
+connection: coq_h_g3-coq_h_g2
+connection: coq_h_g2-coq_h_g1
+connection: coq_h_g1-coq_h_c
+connection: coq_h_c-coq_h_d1
+connection: coq_h_d1-coq_h_d2
+connection: coq_h_d2-coq_h_d3
+connection: coq_h_d3-pte_ail_d4
+connection: pte_ail_d4-pte_ail_d5
+connection: pte_ail_d5-pte_ail_d6
+
+# 5. Montée vers ligne 6 (Canons lasers latéraux)
+connection: pte_ail_g6-can_ail_g6
+connection: pte_ail_g5-body_g5
+connection: pte_ail_g4-body_g4
+connection: coq_h_g3-body_g3
+connection: coq_h_g2-body_g2
+connection: coq_h_g1-body_g1
+connection: coq_h_c-body_c
+connection: coq_h_d1-body_d1
+connection: coq_h_d2-body_d2
+connection: coq_h_d3-body_d3
+connection: pte_ail_d4-body_d4
+connection: pte_ail_d5-body_d5
+connection: pte_ail_d6-can_ail_d6
+
+# Liaisons horizontales ligne 6
+connection: body_g2-body_g1
+connection: body_g1-body_c
+connection: body_c-body_d1
+connection: body_d1-body_d2
+
+# 6. Vers ligne 7 (Profil aérodynamique)
+connection: can_ail_g6-can_f_g6
+connection: body_g4-mid_g4
+connection: body_g3-mid_g3
+connection: body_g2-mid_g2
+connection: body_g1-mid_g1
+connection: body_c-mid_c
+connection: body_d1-mid_d1
+connection: body_d2-mid_d2
+connection: body_d3-mid_d3
+connection: body_d4-mid_d4
+connection: can_ail_d6-can_f_d6
+
+# 7. Resserrement vers le Cockpit (Ligne 8)
+connection: mid_g4-cock_b_g3
+connection: mid_g3-cock_b_g3
+connection: mid_g2-cock_b_g2
+connection: mid_g1-cock_b_g1
+connection: mid_c-cock_b_c
+connection: mid_d1-cock_b_d1
+connection: mid_d2-cock_b_d2
+connection: mid_d3-cock_b_d3
+connection: mid_d4-cock_b_d3
+
+# 8. Cœur du Cockpit (Ligne 9)
+connection: cock_b_g2-cock_m_g2
+connection: cock_b_g1-cock_m_g1
+connection: cock_b_c-cock_m_c
+connection: cock_b_d1-cock_m_d1
+connection: cock_b_d2-cock_m_d2
+
+connection: cock_m_g2-cock_m_g1
+connection: cock_m_g1-cock_m_c
+connection: cock_m_c-cock_m_d1
+connection: cock_m_d1-cock_m_d2
+
+# 9. Nez de l'appareil (Ligne 10)
+connection: cock_m_g2-nez_b_g2
+connection: cock_m_g1-nez_b_g1
+connection: cock_m_c-nez_b_c
+connection: cock_m_d1-nez_b_d1
+connection: cock_m_d2-nez_b_d2
+
+# 10. Affinement vers la pointe (Ligne 11, 12, 13)
+connection: nez_b_g1-nez_m_g1
+connection: nez_b_c-nez_m_c
+connection: nez_b_d1-nez_m_d1
+
+connection: nez_m_g1-nez_h_c
+connection: nez_m_c-nez_h_c
+connection: nez_m_d1-nez_h_c
+
+connection: nez_h_c-charge_laser
+connection: charge_laser-CANON_LASER

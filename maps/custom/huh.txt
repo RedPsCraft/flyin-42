@@ -1,0 +1,68 @@
+# ===================================================================
+# THE QUANTUM MATRIX PIPELINE - Conçue pour 10 000 Drones
+# ===================================================================
+
+nb_drones: 100000
+
+# Terminaux principaux à capacité absolue
+start_hub: START 0 5 [color=green max_drones=10000]
+end_hub: END 16 5 [color=yellow max_drones=10000]
+
+# --- LIGNE 1 : L'AUTOROUTE NORD (Flux 1 à 2500) ---
+hub: north_inlet 3 9 [zone=normal color=blue max_drones=2500]
+hub: NORTH_BUFFER 8 9 [zone=priority color=cyan max_drones=99999]
+hub: north_outlet 13 9 [zone=normal color=blue max_drones=2500]
+
+# --- LIGNE 2 : L'AUTOROUTE CENTRE-NORD (Flux 2501 à 5000) ---
+hub: mid_north_in 3 7 [zone=normal color=blue max_drones=2500]
+hub: MNORTH_BUFFER 8 7 [zone=priority color=cyan max_drones=99999]
+hub: mid_north_out 13 7 [zone=normal color=blue max_drones=2500]
+
+# --- LIGNE 3 : L'AUTOROUTE CENTRE-SUD (Flux 5001 à 7500) ---
+hub: mid_south_in 3 3 [zone=normal color=blue max_drones=2500]
+hub: MSOUTH_BUFFER 8 3 [zone=priority color=cyan max_drones=99999]
+hub: mid_south_out 13 3 [zone=normal color=blue max_drones=2500]
+
+# --- LIGNE 4 : L'AUTOROUTE SUD (Flux 7501 à 10000) ---
+hub: south_inlet 3 1 [zone=normal color=blue max_drones=2500]
+hub: SOUTH_BUFFER 8 1 [zone=priority color=cyan max_drones=99999]
+hub: south_outlet 13 1 [zone=normal color=blue max_drones=2500]
+
+
+# ===================================================================
+# CONNEXIONS (Équilibrage des charges en parallèle)
+# ===================================================================
+
+# --- Collecteur d'Entrée (Distribution immédiate) ---
+connection: START-north_inlet
+connection: START-mid_north_in
+connection: START-mid_south_in
+connection: START-south_inlet
+
+# --- Autoroute Nord ---
+connection: north_inlet-NORTH_BUFFER
+connection: NORTH_BUFFER-north_outlet
+connection: north_outlet-END
+
+# --- Autoroute Centre-Nord ---
+connection: mid_north_in-MNORTH_BUFFER
+connection: MNORTH_BUFFER-mid_north_out
+connection: mid_north_out-END
+
+# --- Autoroute Centre-Sud ---
+connection: mid_south_in-MSOUTH_BUFFER
+connection: MSOUTH_BUFFER-mid_south_out
+connection: mid_south_out-END
+
+# --- Autoroute Sud ---
+connection: south_inlet-SOUTH_BUFFER
+connection: SOUTH_BUFFER-south_outlet
+connection: south_outlet-END
+
+
+# ===================================================================
+# CANAUX DE DÉLESTAGE INTER-ÉTAGES (Sécurité anti-bouchon)
+# ===================================================================
+connection: NORTH_BUFFER-MNORTH_BUFFER
+connection: MNORTH_BUFFER-MSOUTH_BUFFER
+connection: MSOUTH_BUFFER-SOUTH_BUFFER

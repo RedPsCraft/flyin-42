@@ -1,0 +1,22 @@
+# Exemple de carte avec bifurcation pour la gestion des flux de drones
+nb_drones: 400
+
+# Définition des hubs principaux (Origine et Destination)
+start_hub: Depart 0 3 [color=green, max_drones=2]
+end_hub: Arrivee 10 3 [color=yellow]
+
+# Voie Nord : Chemin le plus court mais à faible capacité (Goulot d'étranglement)
+hub: route_nord 5 5 [zone=normal color=blue max_drones=10]
+
+# Voie Sud : Chemin alternatif de contournement
+hub: bifurcation_sud 3 1 [zone=normal color=cyan max_drones=20]
+hub: route_sud 7 1 [zone=normal color=cyan max_drones=20]
+
+# Connexions de la Voie Nord (Directe)
+connection: Depart-route_nord [max_link_capacity=1]
+connection: route_nord-Arrivee [max_link_capacity=1]
+
+# Connexions de la Voie Sud (Bifurcation)
+connection: Depart-bifurcation_sud [max_link_capacity=1]
+connection: bifurcation_sud-route_sud [max_link_capacity=1]
+connection: route_sud-Arrivee [max_link_capacity=1]

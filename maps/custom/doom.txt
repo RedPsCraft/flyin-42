@@ -1,0 +1,66 @@
+# ===================================================================
+# THE FUNNEL OF DOOM (L'Entonnoir du Destin) - Stress Test Pathfinder
+# ===================================================================
+
+# 50 drones qui popent en même temps pour saturer le réseau
+nb_drones: 50
+
+# Définition des hubs principaux (Origine et Destination)
+start_hub: START 0 4 [color=green]
+end_hub: END 12 4 [color=yellow]
+
+# -------------------------------------------------------------------
+# LIGNE DU MILIEU : L'autoroute principale piégée par un goulot de 1
+# -------------------------------------------------------------------
+hub: mid_1 3 4 [zone=normal color=blue max_drones=3]
+hub: mid_2 6 4 [zone=normal color=blue max_drones=2]
+hub: GOULOT_CRITIQUE 7 4 [zone=normal color=red max_drones=1]
+hub: mid_4 9 4 [zone=normal color=blue max_drones=2]
+
+# -------------------------------------------------------------------
+# LIGNE NORD : Voie Restreinte (Coût x2) mais avec un peu de place (5)
+# -------------------------------------------------------------------
+hub: high_1 3 7 [zone=restricted color=purple max_drones=5]
+hub: high_2 6 7 [zone=restricted color=purple max_drones=5]
+hub: high_3 9 7 [zone=restricted color=purple max_drones=5]
+
+# -------------------------------------------------------------------
+# LIGNE SUD : L'échappatoire "AUTO" - Très longue mais capacité infinie
+# -------------------------------------------------------------------
+hub: auto_1 2 1 [zone=normal color=cyan max_drones=100]
+hub: auto_2 4 1 [zone=normal color=cyan max_drones=100]
+hub: auto_3 6 1 [zone=normal color=cyan max_drones=100]
+hub: auto_4 8 1 [zone=normal color=cyan max_drones=100]
+hub: auto_5 10 1 [zone=normal color=cyan max_drones=100]
+
+# ===================================================================
+# CONNEXIONS
+# ===================================================================
+
+# Sorties du départ
+connection: START-mid_1
+connection: START-high_1
+connection: START-auto_1
+
+# Tranchée du Milieu (Axe central)
+connection: mid_1-mid_2
+connection: mid_2-GOULOT_CRITIQUE
+connection: GOULOT_CRITIQUE-mid_4
+connection: mid_4-END
+
+# Voie Nord (Lente mais large)
+connection: high_1-high_2
+connection: high_2-high_3
+connection: high_3-END
+
+# Voie Sud ("AUTO" - Le grand détour fluide)
+connection: auto_1-auto_2
+connection: auto_2-auto_3
+connection: auto_3-auto_4
+connection: auto_4-auto_5
+connection: auto_5-END
+
+# Maillage de crise (Interconnexions Nord-Milieu)
+connection: mid_1-high_1
+connection: mid_2-high_2
+connection: mid_4-high_3

@@ -1,0 +1,54 @@
+# Carte Challenge : Labyrinthe Évolutif & Goulots d'Étranglement
+nb_drones: 25
+
+# --- HUBS PRINCIPAUX ---
+# La zone de départ peut accumuler tous les drones
+start_hub: start 0 0 [max_drones=30, color=green]
+# La zone d'arrivée finale
+end_hub: goal 14 0 [max_drones=30, color=red]
+
+# --- ZONE D'ACCUMULATION INITIALE (BUFFER) ---
+# Un grand hub stratégique où les drones s'entassent si la suite est bloquée
+hub: grand_bassin 3 0 [max_drones=135, color=blue]
+
+# --- L'AUTOROUTE RESTREINTE (Rapide mais vite saturée) ---
+hub: autoroute_un 6 3 [zone=restricted, max_drones=2, color=yellow]
+hub: autoroute_deux 9 3 [zone=restricted, max_drones=2, color=yellow]
+
+# --- LE LABYRINTHE (Long, complexe, mais nécessaire quand l'autoroute sature) ---
+hub: laby_entree 4 -3 [zone=normal, max_drones=3, color=cyan]
+hub: laby_impasse 6 -5 [zone=blocked, max_drones=0, color=gray]
+hub: laby_centre_a 7 -2 [zone=normal, max_drones=1, color=magenta]
+hub: laby_centre_b 9 -4 [zone=normal, max_drones=2, color=magenta]
+hub: laby_sortie 11 -2 [zone=normal, max_drones=3, color=cyan]
+
+# --- ZONE DE TRI ET PRIORITÉ AVANT L'ARRIVÉE ---
+# Les drones arrivant ici deviennent prioritaires pour l'accès au goal
+hub: zone_prioritaire 12 0 [zone=priority, max_drones=3, color=orange]
+
+
+# --- CONNEXIONS ---
+
+# Départ vers le grand bassin de stockage
+connection: start-grand_bassin
+
+# Sorties du grand bassin : deux choix s'offrent aux drones
+connection: grand_bassin-autoroute_un
+connection: grand_bassin-laby_entree
+
+# Maillage de l'autoroute restrictive (Chemin le plus court géométriquement)
+connection: autoroute_un-autoroute_deux
+connection: autoroute_deux-zone_prioritaire
+
+# Dédale du Labyrinthe (Chemin sinueux, idéal pour déverser le surplus)
+connection: laby_entree-laby_impasse
+connection: laby_entree-laby_centre_a
+connection: laby_centre_a-laby_centre_b
+connection: laby_centre_b-laby_sortie
+connection: laby_sortie-zone_prioritaire
+
+# Liaison optionnelle complexe (Passerelle de secours entre l'autoroute et le labyrinthe)
+connection: autoroute_un-laby_centre_a
+
+# Goulot d'étranglement final vers la victoire
+connection: zone_prioritaire-goal

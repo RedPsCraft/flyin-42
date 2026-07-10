@@ -1,0 +1,57 @@
+# ===================================================================
+# THE PAC-MAN GHOST MAZE - Map Artistique et Tactique
+# ===================================================================
+
+nb_drones: 35
+
+# Le départ est à la pointe de la bouche, l'arrivée est tout en bas
+start_hub: Depart 5 5 [color=green]
+end_hub: Arrivee 5 0 [color=yellow]
+
+# --- LE CRÂNE DU FANTÔME (Haut de la map) ---
+hub: crane_top 5 9 [zone=normal color=blue max_drones=4]
+hub: crane_gauche 2 8 [zone=normal color=blue max_drones=3]
+hub: crane_droite 8 8 [zone=normal color=blue max_drones=3]
+
+# --- LES YEUX (Ronds-points à forte capacité) ---
+hub: oeil_gauche 3 6 [zone=normal color=cyan max_drones=6]
+hub: oeil_droit 7 6 [zone=normal color=cyan max_drones=6]
+
+# --- LES FLANCS (Descentes rapides mais étroites) ---
+hub: flanc_gauche 1 4 [zone=restricted color=purple max_drones=2]
+hub: flanc_droit 9 4 [zone=restricted color=purple max_drones=2]
+
+# --- LA JUPE / LES TENTACULES (Le labyrinthe du bas) ---
+hub: tentacule_gauche 2 1 [zone=normal color=blue max_drones=3]
+hub: tentacule_milieu 5 2 [zone=normal color=red max_drones=1] # Goulot d'étranglement critique !
+hub: tentacule_droite 8 1 [zone=normal color=blue max_drones=3]
+
+# ===================================================================
+# CONNEXIONS (Dessin des contours du fantôme)
+# ===================================================================
+
+# La bouche (Départ) distribue vers les yeux et le sommet
+connection: Depart-oeil_gauche
+connection: Depart-oeil_droit
+connection: Depart-crane_top
+
+# Liaison du crâne arrondi
+connection: crane_top-crane_gauche
+connection: crane_top-crane_droite
+connection: crane_gauche-flanc_gauche
+connection: crane_droite-flanc_droit
+
+# Liaison des yeux vers les flancs et le milieu
+connection: oeil_gauche-flanc_gauche
+connection: oeil_droit-flanc_droit
+connection: oeil_gauche-tentacule_milieu
+connection: oeil_droit-tentacule_milieu
+
+# Descente vers les tentacules du bas
+connection: flanc_gauche-tentacule_gauche
+connection: flanc_droit-tentacule_droite
+
+# Convergence finale vers l'Arrivée
+connection: tentacule_gauche-Arrivee
+connection: tentacule_milieu-Arrivee
+connection: tentacule_droite-Arrivee

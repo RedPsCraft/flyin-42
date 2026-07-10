@@ -1,0 +1,123 @@
+# ==========================================
+# CONFIGURATION GÉNÉRALE : MEGALOPOLIS
+# ==========================================
+nb_drones: 250
+
+# Points d'ancrage globaux
+start_hub: banlieue_sud_transit 5 10 [color=green]
+end_hub: aeroport_zone_evac 115 90 [color=red]
+
+# ==========================================
+# DÉFINITION DES QUARTIERS (HUBS)
+# ==========================================
+
+# --- 1. ZONE INDUSTRIELLE & LOGISTIQUE (Entrée Ouest) ---
+hub: ind_entrepot_A 15 15 [zone=normal max_drones=30 color=blue]
+hub: ind_entrepot_B 15 30 [zone=normal max_drones=30 color=blue]
+hub: ind_usine_C 25 20 [zone=priority max_drones=20 color=green]
+hub: ind_sas_secure 30 10 [zone=normal max_drones=15 color=blue]
+
+# --- 2. PERIPHERIQUE SUD & AUTOROUTE URBAINE ---
+# Voie très rapide (coût 1) mais attention aux goulots de péage
+hub: peri_sud_1 40 10 [zone=normal max_drones=25]
+hub: peri_sud_2 60 10 [zone=normal max_drones=25]
+hub: peri_sud_3 80 10 [zone=normal max_drones=25]
+hub: peri_sud_peage 95 15 [zone=restricted max_drones=4 color=yellow]
+
+# --- 3. LE GRAND BOULEVARD CENTRAL (Traversée Directe) ---
+# Séparé en plusieurs voies de circulation parallèles
+hub: blvd_ouest 40 50 [zone=normal max_drones=20]
+hub: blvd_centre_A 55 55 [zone=normal max_drones=15]
+hub: blvd_centre_B 55 45 [zone=normal max_drones=15]
+hub: blvd_place_etoile 70 50 [zone=priority max_drones=8 color=green]
+hub: blvd_est 85 50 [zone=normal max_drones=20]
+
+# --- 4. LE DOWNTOWN / CENTRE D'AFFAIRES (Quartier Restreint) ---
+# Grille ultra-dense en hauteur (y=65 à 85). Coût élevé (restricted = 2)
+hub: cbd_tower_1 40 70 [zone=restricted max_drones=10 color=yellow]
+hub: cbd_tower_2 50 75 [zone=restricted max_drones=10 color=yellow]
+hub: cbd_tower_3 60 70 [zone=restricted max_drones=10 color=yellow]
+hub: cbd_tower_4 70 75 [zone=restricted max_drones=10 color=yellow]
+hub: cbd_plaza 55 85 [zone=priority max_drones=30 color=green]
+
+# --- 5. QUARTIER RESIDENTIEL NORD (Le Labyrinthe) ---
+# Plein de petites rues, parfait pour étaler les drones si le centre s'engorge
+hub: res_sub_1 30 90 [zone=normal]
+hub: res_sub_2 45 95 [zone=normal]
+hub: res_sub_3 65 95 [zone=normal]
+hub: res_sub_4 80 90 [zone=normal]
+
+# --- 6. LE COMPLEXE AEROPORTUAIRE (Zone de Convergence Finale) ---
+hub: aero_terminal_1 100 75 [zone=normal max_drones=15]
+hub: aero_terminal_2 100 60 [zone=normal max_drones=15]
+hub: aero_piste_check 110 75 [zone=priority max_drones=8 color=green]
+
+# --- 7. PIÈGES URBAINS (Culs-de-sac et Faux Raccourcis) ---
+hub: impasse_chantier 55 25 [zone=priority max_drones=50 color=green]
+hub: impasse_tunnel_bloque 70 25 [zone=blocked color=gray]
+
+hub: radar_piege_nord 90 95 [zone=priority max_drones=40 color=green]
+hub: radar_mur_nord 100 95 [zone=blocked color=gray]
+
+
+# ==========================================
+# MAILLAGE DES RUES & AXES ROUTIERS (LINKS)
+# ==========================================
+
+# --- Sortie de la Banlieue vers la Zone Industrielle ---
+connection: banlieue_sud_transit-ind_entrepot_A [max_link_capacity=10]
+connection: banlieue_sud_transit-ind_entrepot_B [max_link_capacity=10]
+connection: banlieue_sud_transit-ind_sas_secure [max_link_capacity=5]
+
+connection: ind_entrepot_A-ind_usine_C
+connection: ind_entrepot_B-ind_usine_C
+connection: ind_sas_secure-peri_sud_1
+
+# --- Distribution vers les 3 grands axes de la ville ---
+connection: ind_usine_C-cbd_tower_1 [max_link_capacity=5]     # Vers le Centre d'affaires (Nord)
+connection: ind_usine_C-blvd_ouest [max_link_capacity=10]    # Vers le Grand Boulevard (Centre)
+connection: ind_entrepot_B-res_sub_1 [max_link_capacity=5]   # Échappatoire par la banlieue Nord
+
+# --- Axe 1 : Le Périphérique Sud (Fluide mais long) ---
+connection: peri_sud_1-peri_sud_2 [max_link_capacity=8]
+connection: peri_sud_2-peri_sud_3 [max_link_capacity=8]
+connection: peri_sud_3-peri_sud_peage [max_link_capacity=2] # Goulot d'étranglement !
+connection: peri_sud_peage-aero_terminal_2
+
+# --- Axe 2 : Le Grand Boulevard (Direct, forte capacité) ---
+connection: blvd_ouest-blvd_centre_A
+connection: blvd_ouest-blvd_centre_B
+connection: blvd_centre_A-blvd_place_etoile
+connection: blvd_centre_B-blvd_place_etoile
+connection: blvd_place_etoile-blvd_est [max_link_capacity=12]
+connection: blvd_est-aero_terminal_2
+
+# --- Axe 3 : Le Centre d'Affaires & Zone Résidentielle (Haut) ---
+connection: res_sub_1-res_sub_2
+connection: res_sub_2-res_sub_3
+connection: res_sub_3-res_sub_4
+connection: res_sub_4-aero_terminal_1
+
+connection: cbd_tower_1-cbd_tower_2
+connection: cbd_tower_1-cbd_plaza
+connection: cbd_tower_2-cbd_tower_3
+connection: cbd_plaza-cbd_tower_3
+connection: cbd_tower_3-cbd_tower_4
+connection: cbd_tower_4-aero_terminal_1
+
+# Interconnexions pour permettre aux drones de changer de file
+connection: blvd_ouest-cbd_tower_1
+connection: blvd_place_etoile-cbd_tower_4
+connection: blvd_place_etoile-peri_sud_3
+
+# --- Pièges et Culs-de-sac ---
+connection: peri_sud_2-impasse_chantier
+connection: impasse_chantier-impasse_tunnel_bloque
+
+connection: res_sub_4-radar_piege_nord
+connection: radar_piege_nord-radar_mur_nord
+
+# --- Phase d'Approche Finale (Aéroport) ---
+connection: aero_terminal_1-aero_piste_check
+connection: aero_terminal_2-aero_piste_check
+connection: aero_piste_check-aeroport_zone_evac [max_link_capacity=15]

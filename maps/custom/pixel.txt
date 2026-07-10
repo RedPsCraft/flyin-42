@@ -1,0 +1,71 @@
+# ===================================================================
+# THE PIXEL ART SWORD - Map Esthétique et Équilibrée
+# ===================================================================
+
+nb_drones: 25
+
+# Départ au pommeau (bas de la poignée), Arrivée à la pointe de la lame
+start_hub: POMMEAU 4 0 [color=green max_drones=25]
+end_hub: POINTE 4 9 [color=yellow max_drones=25]
+
+# --- LA POIGNÉE (Garde de l'épée en Pixel Art) ---
+hub: garde_gauche_ex 1 2 [zone=normal color=blue max_drones=3]
+hub: garde_gauche_in 3 2 [zone=normal color=blue max_drones=4]
+hub: poignee_centre  4 1 [zone=normal color=blue max_drones=5]
+hub: garde_droite_in 5 2 [zone=normal color=blue max_drones=4]
+hub: garde_droite_ex 7 2 [zone=normal color=blue max_drones=3]
+
+# --- LE CŒUR DE LA GARDE (Zone de transition) ---
+hub: coeur_fleuron 4 3 [zone=normal color=cyan max_drones=6]
+
+# --- LA LAME (Large autoroute verticale en pixels) ---
+hub: lame_base_gauche  3 4 [zone=normal color=cyan max_drones=4]
+hub: lame_base_droite  5 4 [zone=normal color=cyan max_drones=4]
+
+hub: lame_corps_gauche 3 6 [zone=normal color=cyan max_drones=4]
+hub: lame_corps_centre 4 6 [zone=restricted color=purple max_drones=2] # Le fil de l'épée (plus lent)
+hub: lame_corps_droite 5 6 [zone=normal color=cyan max_drones=4]
+
+# --- LE BISEAU (Avant la pointe) ---
+hub: lame_haut_gauche 3 8 [zone=normal color=blue max_drones=3]
+hub: lame_haut_droite 5 8 [zone=normal color=blue max_drones=3]
+
+
+# ===================================================================
+# CONNEXIONS (Tracé des contours du Pixel Art)
+# ===================================================================
+
+# Construction de la poignée basse
+connection: POMMEAU-poignee_centre
+connection: poignee_centre-coeur_fleuron
+
+# Les ailes de la garde (Pixel art horizontal)
+connection: poignee_centre-garde_gauche_in
+connection: garde_gauche_in-garde_gauche_ex
+connection: poignee_centre-garde_droite_in
+connection: garde_droite_in-garde_droite_ex
+
+# Raccordement de la garde vers le cœur
+connection: garde_gauche_in-coeur_fleuron
+connection: garde_droite_in-coeur_fleuron
+
+# Injection du cœur vers la base de la lame
+connection: coeur_fleuron-lame_base_gauche
+connection: coeur_fleuron-lame_base_droite
+
+# Progression dans le corps de la lame (Les drones montent en parallèle)
+connection: lame_base_gauche-lame_corps_gauche
+connection: lame_base_droite-lame_corps_droite
+
+# Maillage interne de la lame (Possibilité de traverser le "fil" de l'épée)
+connection: lame_corps_gauche-lame_corps_centre
+connection: lame_corps_droite-lame_corps_centre
+
+# Montée vers le haut de la lame
+connection: lame_corps_gauche-lame_haut_gauche
+connection: lame_corps_droite-lame_haut_droite
+connection: lame_corps_centre-POINTE
+
+# Convergence finale des côtés vers la pointe
+connection: lame_haut_gauche-POINTE
+connection: lame_haut_droite-POINTE

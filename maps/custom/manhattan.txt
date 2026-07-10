@@ -1,0 +1,720 @@
+# ==============================================================================
+# CONFIGURATION GÉNÉRALE : MEGA-MANHATTAN LABYRINTH (ÉCHELLE GÉANTE x10)
+# ==============================================================================
+nb_drones: 15
+
+# Points d'entrée et de sortie stratégiques (Dépôts principaux espacés)
+start_hub: jfk_airport_transit 50 50 [color=green]
+end_hub: central_hudson_yard 600 420 [color=red]
+
+# ==============================================================================
+# 1. ZONE DE DÉPART : LE HUB DE SÉCURITÉ SATELLITE
+# ==============================================================================
+hub: battery_park_gate_A 100 20 [zone=normal max_drones=10 color=blue]
+hub: battery_park_gate_B 200 20 [zone=normal max_drones=10 color=blue]
+
+# ==============================================================================
+# 2. GENERATION DE LA GRILLE GEANTE ESPACÉE (12 Avenues x 40 Rues)
+# Format : hub_ave[X]_st[Y] X_nouvel Y_nouveau
+# ==============================================================================
+
+# --- Rues 40 à 200 : Lower Manhattan (Zone Dense)
+hub: hub_ave10_st4 100 40 [zone=normal]
+hub: hub_ave20_st4 200 40 [zone=normal]
+hub: hub_ave30_st4 300 40 [zone=normal]
+hub: hub_ave40_st4 400 40 [zone=normal]
+hub: hub_ave50_st4 500 40 [zone=normal]
+hub: hub_ave60_st4 600 40 [zone=normal]
+hub: hub_ave70_st4 700 40 [zone=normal]
+hub: hub_ave80_st4 800 40 [zone=normal]
+hub: hub_ave90_st4 900 40 [zone=normal]
+hub: hub_ave100_st4 1000 40 [zone=normal]
+hub: hub_ave110_st4 1100 40 [zone=normal]
+hub: hub_ave120_st4 1200 40 [zone=normal]
+
+hub: hub_ave10_st6 100 60 [zone=normal]
+hub: hub_ave20_st6 200 60 [zone=normal]
+hub: hub_ave30_st6 300 60 [zone=normal]
+hub: hub_ave40_st6 400 60 [zone=normal]
+hub: hub_ave50_st6 500 60 [zone=normal]
+hub: hub_ave60_st6 600 60 [zone=normal]
+hub: hub_ave70_st6 700 60 [zone=normal]
+hub: hub_ave80_st6 800 60 [zone=normal]
+hub: hub_ave90_st6 900 60 [zone=normal]
+hub: hub_ave100_st6 1000 60 [zone=normal]
+hub: hub_ave110_st6 1100 60 [zone=normal]
+hub: hub_ave120_st6 1200 60 [zone=normal]
+
+hub: hub_ave10_st8 100 80 [zone=normal]
+hub: hub_ave20_st8 200 80 [zone=normal]
+hub: hub_ave30_st8 300 80 [zone=normal]
+hub: hub_ave40_st8 400 80 [zone=normal]
+hub: hub_ave50_st8 500 80 [zone=normal]
+hub: hub_ave60_st8 600 80 [zone=normal]
+hub: hub_ave70_st8 700 80 [zone=normal]
+hub: hub_ave80_st8 800 80 [zone=normal]
+hub: hub_ave90_st8 900 80 [zone=normal]
+hub: hub_ave100_st8 1000 80 [zone=normal]
+hub: hub_ave110_st8 1100 80 [zone=normal]
+hub: hub_ave120_st8 1200 80 [zone=normal]
+
+# Secteur Financier (Wall Street x10)
+hub: wall_st_10 100 100 [zone=restricted color=yellow]
+hub: wall_st_20 200 100 [zone=restricted color=yellow]
+hub: wall_st_30 300 100 [zone=restricted color=yellow]
+hub: wall_st_40 400 100 [zone=restricted color=yellow]
+hub: wall_st_50 500 100 [zone=restricted color=yellow]
+hub: wall_st_60 600 100 [zone=restricted color=yellow]
+hub: wall_st_70 700 100 [zone=restricted color=yellow]
+hub: wall_st_80 800 100 [zone=restricted color=yellow]
+hub: wall_st_90 900 100 [zone=restricted color=yellow]
+hub: wall_st_100 1000 100 [zone=restricted color=yellow]
+hub: wall_st_110 1100 100 [zone=restricted color=yellow]
+hub: wall_st_120 1200 100 [zone=restricted color=yellow]
+
+hub: hub_ave10_st12 100 120 [zone=normal]
+hub: hub_ave20_st12 200 120 [zone=normal]
+hub: hub_ave30_st12 300 120 [zone=normal]
+hub: hub_ave40_st12 400 120 [zone=normal]
+hub: hub_ave50_st12 500 120 [zone=normal]
+hub: hub_ave60_st12 600 120 [zone=normal]
+hub: hub_ave70_st12 700 120 [zone=normal]
+hub: hub_ave80_st12 800 120 [zone=normal]
+hub: hub_ave90_st12 900 120 [zone=normal]
+hub: hub_ave100_st12 1000 120 [zone=normal]
+hub: hub_ave110_st12 1100 120 [zone=normal]
+hub: hub_ave120_st12 1200 120 [zone=normal]
+
+hub: hub_ave10_st14 100 140 [zone=normal]
+hub: hub_ave20_st14 200 140 [zone=normal]
+hub: hub_ave30_st14 300 140 [zone=normal]
+hub: hub_ave40_st14 400 140 [zone=normal]
+hub: hub_ave50_st14 500 140 [zone=normal]
+hub: hub_ave60_st14 600 140 [zone=normal]
+hub: hub_ave70_st14 700 140 [zone=normal]
+hub: hub_ave80_st14 800 140 [zone=normal]
+hub: hub_ave90_st14 900 140 [zone=normal]
+hub: hub_ave100_st14 1000 140 [zone=normal]
+hub: hub_ave110_st14 1100 140 [zone=normal]
+hub: hub_ave120_st14 1200 140 [zone=normal]
+
+hub: hub_ave10_st16 100 160 [zone=normal]
+hub: hub_ave20_st16 200 160 [zone=normal]
+hub: hub_ave30_st16 300 160 [zone=normal]
+hub: hub_ave40_st16 400 160 [zone=normal]
+hub: hub_ave50_st16 500 160 [zone=normal]
+hub: hub_ave60_st16 600 160 [zone=normal]
+hub: hub_ave70_st16 700 160 [zone=normal]
+hub: hub_ave80_st16 800 160 [zone=normal]
+hub: hub_ave90_st16 900 160 [zone=normal]
+hub: hub_ave100_st16 1000 160 [zone=normal]
+hub: hub_ave110_st16 1100 160 [zone=normal]
+hub: hub_ave120_st16 1200 160 [zone=normal]
+
+hub: hub_ave10_st18 100 180 [zone=normal]
+hub: hub_ave20_st18 200 180 [zone=normal]
+hub: hub_ave30_st18 300 180 [zone=normal]
+hub: hub_ave40_st18 400 180 [zone=normal]
+hub: hub_ave50_st18 500 180 [zone=normal]
+hub: hub_ave60_st18 600 180 [zone=normal]
+hub: hub_ave70_st18 700 180 [zone=normal]
+hub: hub_ave80_st18 800 180 [zone=normal]
+hub: hub_ave90_st18 900 180 [zone=normal]
+hub: hub_ave100_st18 1000 180 [zone=normal]
+hub: hub_ave110_st18 1100 180 [zone=normal]
+hub: hub_ave120_st18 1200 180 [zone=normal]
+
+# --- Rues 200 à 380 : Midtown Lower (Chelsea, SoHo)
+hub: hub_ave10_st20 100 200 [zone=normal]
+hub: hub_ave20_st20 200 200 [zone=normal]
+hub: hub_ave30_st20 300 200 [zone=normal]
+hub: hub_ave40_st20 400 200 [zone=normal]
+hub: hub_ave50_st20 500 200 [zone=normal]
+hub: hub_ave60_st20 600 200 [zone=normal]
+hub: hub_ave70_st20 700 200 [zone=normal]
+hub: hub_ave80_st20 800 200 [zone=normal]
+hub: hub_ave90_st20 900 200 [zone=normal]
+hub: hub_ave100_st20 1000 200 [zone=normal]
+hub: hub_ave110_st20 1100 200 [zone=normal]
+hub: hub_ave120_st20 1200 200 [zone=normal]
+
+hub: hub_ave10_st22 100 220 [zone=normal]
+hub: hub_ave20_st22 200 220 [zone=normal]
+hub: hub_ave30_st22 300 220 [zone=normal]
+hub: hub_ave40_st22 400 220 [zone=normal]
+hub: hub_ave50_st22 500 220 [zone=normal]
+hub: hub_ave60_st22 600 220 [zone=normal]
+hub: hub_ave70_st22 700 220 [zone=normal]
+hub: hub_ave80_st22 800 220 [zone=normal]
+hub: hub_ave90_st22 900 220 [zone=normal]
+hub: hub_ave100_st22 1000 220 [zone=normal]
+hub: hub_ave110_st22 1100 220 [zone=normal]
+hub: hub_ave120_st22 1200 220 [zone=normal]
+
+hub: hub_ave10_st24 100 240 [zone=normal]
+hub: hub_ave20_st24 200 240 [zone=normal]
+hub: hub_ave30_st24 300 240 [zone=normal]
+hub: hub_ave40_st24 400 240 [zone=normal]
+hub: hub_ave50_st24 500 240 [zone=normal]
+hub: hub_ave60_st24 600 240 [zone=normal]
+hub: hub_ave70_st24 700 240 [zone=normal]
+hub: hub_ave80_st24 800 240 [zone=normal]
+hub: hub_ave90_st24 900 240 [zone=normal]
+hub: hub_ave100_st24 1000 240 [zone=normal]
+hub: hub_ave110_st24 1100 240 [zone=normal]
+hub: hub_ave120_st24 1200 240 [zone=normal]
+
+hub: hub_ave10_st26 100 260 [zone=normal]
+hub: hub_ave20_st26 200 260 [zone=normal]
+hub: hub_ave30_st26 300 260 [zone=normal]
+hub: hub_ave40_st26 400 260 [zone=normal]
+hub: hub_ave50_st26 500 260 [zone=normal]
+hub: hub_ave60_st26 600 260 [zone=normal]
+hub: hub_ave70_st26 700 260 [zone=normal]
+hub: hub_ave80_st26 800 260 [zone=normal]
+hub: hub_ave90_st26 900 260 [zone=normal]
+hub: hub_ave100_st26 1000 260 [zone=normal]
+hub: hub_ave110_st26 1100 260 [zone=normal]
+hub: hub_ave120_st26 1200 260 [zone=normal]
+
+hub: hub_ave10_st28 100 280 [zone=normal]
+hub: hub_ave20_st28 200 280 [zone=normal]
+hub: hub_ave30_st28 300 280 [zone=normal]
+hub: hub_ave40_st28 400 280 [zone=normal]
+hub: hub_ave50_st28 500 280 [zone=normal]
+hub: hub_ave60_st28 600 280 [zone=normal]
+hub: hub_ave70_st28 700 280 [zone=normal]
+hub: hub_ave80_st28 800 280 [zone=normal]
+hub: hub_ave90_st28 900 280 [zone=normal]
+hub: hub_ave100_st28 1000 280 [zone=normal]
+hub: hub_ave110_st28 1100 280 [zone=normal]
+hub: hub_ave120_st28 1200 280 [zone=normal]
+
+hub: hub_ave10_st30 100 300 [zone=normal]
+hub: hub_ave20_st30 200 300 [zone=normal]
+hub: hub_ave30_st30 300 300 [zone=normal]
+hub: hub_ave40_st30 400 300 [zone=normal]
+hub: hub_ave50_st30 500 300 [zone=normal]
+hub: hub_ave60_st30 600 300 [zone=normal]
+hub: hub_ave70_st30 700 300 [zone=normal]
+hub: hub_ave80_st30 800 300 [zone=normal]
+hub: hub_ave90_st30 900 300 [zone=normal]
+hub: hub_ave100_st30 1000 300 [zone=normal]
+hub: hub_ave110_st30 1100 300 [zone=normal]
+hub: hub_ave120_st30 1200 300 [zone=normal]
+
+hub: hub_ave10_st32 100 320 [zone=normal]
+hub: hub_ave20_st32 200 320 [zone=normal]
+hub: hub_ave30_st32 300 320 [zone=normal]
+hub: hub_ave40_st32 400 320 [zone=normal]
+hub: hub_ave50_st32 500 320 [zone=normal]
+hub: hub_ave60_st32 600 320 [zone=normal]
+hub: hub_ave70_st32 700 320 [zone=normal]
+hub: hub_ave80_st32 800 320 [zone=normal]
+hub: hub_ave90_st32 900 320 [zone=normal]
+hub: hub_ave100_st32 1000 320 [zone=normal]
+hub: hub_ave110_st32 1100 320 [zone=normal]
+hub: hub_ave120_st32 1200 320 [zone=normal]
+
+hub: hub_ave10_st34 100 340 [zone=normal]
+hub: hub_ave20_st34 200 340 [zone=normal]
+hub: hub_ave30_st34 300 340 [zone=normal]
+hub: hub_ave40_st34 400 340 [zone=normal]
+hub: hub_ave50_st34 500 340 [zone=normal]
+hub: hub_ave60_st34 600 340 [zone=normal]
+hub: hub_ave70_st34 700 340 [zone=normal]
+hub: hub_ave80_st34 800 340 [zone=normal]
+hub: hub_ave90_st34 900 340 [zone=normal]
+hub: hub_ave100_st34 1000 340 [zone=normal]
+hub: hub_ave110_st34 1100 340 [zone=normal]
+hub: hub_ave120_st34 1200 340 [zone=normal]
+
+hub: hub_ave10_st36 100 360 [zone=normal]
+hub: hub_ave20_st36 200 360 [zone=normal]
+hub: hub_ave30_st36 300 360 [zone=normal]
+hub: hub_ave40_st36 400 360 [zone=normal]
+hub: hub_ave50_st36 500 360 [zone=normal]
+hub: hub_ave60_st36 600 360 [zone=normal]
+hub: hub_ave70_st36 700 360 [zone=normal]
+hub: hub_ave80_st36 800 360 [zone=normal]
+hub: hub_ave90_st36 900 360 [zone=normal]
+hub: hub_ave100_st36 1000 360 [zone=normal]
+hub: hub_ave110_st36 1100 360 [zone=normal]
+hub: hub_ave120_st36 1200 360 [zone=normal]
+
+hub: hub_ave10_st38 100 380 [zone=normal]
+hub: hub_ave20_st38 200 380 [zone=normal]
+hub: hub_ave30_st38 300 380 [zone=normal]
+hub: hub_ave40_st38 400 380 [zone=normal]
+hub: hub_ave50_st38 500 380 [zone=normal]
+hub: hub_ave60_st38 600 380 [zone=normal]
+hub: hub_ave70_st38 700 380 [zone=normal]
+hub: hub_ave80_st38 800 380 [zone=normal]
+hub: hub_ave90_st38 900 380 [zone=normal]
+hub: hub_ave100_st38 1000 380 [zone=normal]
+hub: hub_ave110_st38 1100 380 [zone=normal]
+hub: hub_ave120_st38 1200 380 [zone=normal]
+
+# --- Rues 400 à 580 : Midtown High (Grands Monuments)
+hub: hub_ave10_st40 100 400 [zone=normal]
+hub: hub_ave20_st40 200 400 [zone=normal]
+hub: hub_ave30_st40 300 400 [zone=normal]
+hub: hub_ave40_st40 400 400 [zone=normal]
+hub: empire_state_hub 500 400 [zone=priority color=green]
+hub: hub_ave60_st40 600 400 [zone=normal]
+hub: grand_central_hub 700 400 [zone=priority color=green]
+hub: hub_ave80_st40 800 400 [zone=normal]
+hub: hub_ave90_st40 900 400 [zone=normal]
+hub: hub_ave100_st40 1000 400 [zone=normal]
+hub: hub_ave110_st40 1100 400 [zone=normal]
+hub: hub_ave120_st40 1200 400 [zone=normal]
+
+hub: hub_ave10_st42 100 420 [zone=normal]
+hub: hub_ave20_st42 200 420 [zone=normal]
+hub: hub_ave30_st42 300 420 [zone=normal]
+hub: hub_ave40_st42 400 420 [zone=normal]
+hub: hub_ave50_st42 500 420 [zone=normal]
+hub: hub_ave60_st42 600 420 [zone=normal]
+hub: hub_ave70_st42 700 420 [zone=normal]
+hub: hub_ave80_st42 800 420 [zone=normal]
+hub: hub_ave90_st42 900 420 [zone=normal]
+hub: hub_ave100_st42 1000 420 [zone=normal]
+hub: hub_ave110_st42 1100 420 [zone=normal]
+hub: hub_ave120_st42 1200 420 [zone=normal]
+
+hub: hub_ave10_st44 100 440 [zone=normal]
+hub: hub_ave20_st44 200 440 [zone=normal]
+hub: times_square_44 300 440 [zone=restricted color=yellow]
+hub: hub_ave40_st44 400 440 [zone=normal]
+hub: hub_ave50_st44 500 440 [zone=normal]
+hub: hub_ave60_st44 600 440 [zone=normal]
+hub: hub_ave70_st44 700 440 [zone=normal]
+hub: hub_ave80_st44 800 440 [zone=normal]
+hub: hub_ave90_st44 900 440 [zone=normal]
+hub: hub_ave100_st44 1000 440 [zone=normal]
+hub: hub_ave110_st44 1100 440 [zone=normal]
+hub: hub_ave120_st44 1200 440 [zone=normal]
+
+hub: hub_ave10_st46 100 460 [zone=normal]
+hub: hub_ave20_st46 200 460 [zone=normal]
+hub: times_square_46 300 460 [zone=restricted color=yellow]
+hub: hub_ave40_st46 400 460 [zone=normal]
+hub: hub_ave50_st46 500 460 [zone=normal]
+hub: hub_ave60_st46 600 460 [zone=normal]
+hub: hub_ave70_st46 700 460 [zone=normal]
+hub: hub_ave80_st46 800 460 [zone=normal]
+hub: hub_ave90_st46 900 460 [zone=normal]
+hub: hub_ave100_st46 1000 460 [zone=normal]
+hub: hub_ave110_st46 1100 460 [zone=normal]
+hub: hub_ave120_st46 1200 460 [zone=normal]
+
+hub: hub_ave10_st48 100 480 [zone=normal]
+hub: hub_ave20_st48 200 480 [zone=normal]
+hub: hub_ave30_st48 300 480 [zone=normal]
+hub: hub_ave40_st48 400 480 [zone=normal]
+hub: hub_ave50_st48 500 480 [zone=normal]
+hub: hub_ave60_st48 600 480 [zone=normal]
+hub: hub_ave70_st48 700 480 [zone=normal]
+hub: hub_ave80_st48 800 480 [zone=normal]
+hub: hub_ave90_st48 900 480 [zone=normal]
+hub: hub_ave100_st48 1000 480 [zone=normal]
+hub: hub_ave110_st48 1100 480 [zone=normal]
+hub: hub_ave120_st48 1200 480 [zone=normal]
+
+hub: hub_ave10_st50 100 500 [zone=normal]
+hub: hub_ave20_st50 200 500 [zone=normal]
+hub: hub_ave30_st50 300 500 [zone=normal]
+hub: hub_ave40_st50 400 500 [zone=normal]
+hub: hub_ave50_st50 500 500 [zone=normal]
+hub: hub_ave60_st50 600 500 [zone=normal]
+hub: hub_ave70_st50 700 500 [zone=normal]
+hub: hub_ave80_st50 800 500 [zone=normal]
+hub: hub_ave90_st50 900 500 [zone=normal]
+hub: hub_ave100_st50 1000 500 [zone=normal]
+hub: hub_ave110_st50 1100 500 [zone=normal]
+hub: hub_ave120_st50 1200 500 [zone=normal]
+
+hub: hub_ave10_st52 100 520 [zone=normal]
+hub: hub_ave20_st52 200 520 [zone=normal]
+hub: hub_ave30_st52 300 520 [zone=normal]
+hub: hub_ave40_st52 400 520 [zone=normal]
+hub: hub_ave50_st52 500 520 [zone=normal]
+hub: hub_ave60_st52 600 520 [zone=normal]
+hub: hub_ave70_st52 700 520 [zone=normal]
+hub: hub_ave80_st52 800 520 [zone=normal]
+hub: hub_ave90_st52 900 520 [zone=normal]
+hub: hub_ave100_st52 1000 520 [zone=normal]
+hub: hub_ave110_st52 1100 520 [zone=normal]
+hub: hub_ave120_st52 1200 520 [zone=normal]
+
+hub: hub_ave10_st54 100 540 [zone=normal]
+hub: hub_ave20_st54 200 540 [zone=normal]
+hub: hub_ave30_st54 300 540 [zone=normal]
+hub: hub_ave40_st54 400 540 [zone=normal]
+hub: hub_ave50_st54 500 540 [zone=normal]
+hub: hub_ave60_st54 600 540 [zone=normal]
+hub: hub_ave70_st54 700 540 [zone=normal]
+hub: hub_ave80_st54 800 540 [zone=normal]
+hub: hub_ave90_st54 900 540 [zone=normal]
+hub: hub_ave100_st54 1000 540 [zone=normal]
+hub: hub_ave110_st54 1100 540 [zone=normal]
+hub: hub_ave120_st54 1200 540 [zone=normal]
+
+hub: hub_ave10_st56 100 560 [zone=normal]
+hub: hub_ave20_st56 200 560 [zone=normal]
+hub: hub_ave30_st56 300 560 [zone=normal]
+hub: hub_ave40_st56 400 560 [zone=normal]
+hub: hub_ave50_st56 500 560 [zone=normal]
+hub: hub_ave60_st56 600 560 [zone=normal]
+hub: hub_ave70_st56 700 560 [zone=normal]
+hub: hub_ave80_st56 800 560 [zone=normal]
+hub: hub_ave90_st56 900 560 [zone=normal]
+hub: hub_ave100_st56 1000 560 [zone=normal]
+hub: hub_ave110_st56 1100 560 [zone=normal]
+hub: hub_ave120_st56 1200 560 [zone=normal]
+
+hub: hub_ave10_st58 100 580 [zone=normal]
+hub: hub_ave20_st58 200 580 [zone=normal]
+hub: hub_ave30_st58 300 580 [zone=normal]
+hub: hub_ave40_st58 400 580 [zone=normal]
+hub: hub_ave50_st58 500 580 [zone=normal]
+hub: hub_ave60_st58 600 580 [zone=normal]
+hub: hub_ave70_st58 700 580 [zone=normal]
+hub: hub_ave80_st58 800 580 [zone=normal]
+hub: hub_ave90_st58 900 580 [zone=normal]
+hub: hub_ave100_st58 1000 580 [zone=normal]
+hub: hub_ave110_st58 1100 580 [zone=normal]
+hub: hub_ave120_st58 1200 580 [zone=normal]
+
+# --- Rues 600 à 760 : Upper Manhattan & Central Park Contournement
+# Interdiction spatiale au centre pour simuler le rectangle vide de Central Park
+hub: hub_ave10_st60 100 600 [zone=normal]
+hub: hub_ave20_st60 200 600 [zone=normal]
+hub: hub_ave30_st60 300 600 [zone=normal]
+hub: hub_ave40_st60 400 600 [zone=normal]
+hub: hub_ave90_st60 900 600 [zone=normal]
+hub: hub_ave100_st60 1000 600 [zone=normal]
+hub: hub_ave110_st60 1100 600 [zone=normal]
+hub: hub_ave120_st60 1200 600 [zone=normal]
+
+hub: hub_ave10_st62 100 620 [zone=normal]
+hub: hub_ave20_st62 200 620 [zone=normal]
+hub: hub_ave30_st62 300 620 [zone=normal]
+hub: hub_ave40_st62 400 620 [zone=normal]
+hub: hub_ave90_st62 900 620 [zone=normal]
+hub: hub_ave100_st62 1000 620 [zone=normal]
+hub: hub_ave110_st62 1100 620 [zone=normal]
+hub: hub_ave120_st62 1200 620 [zone=normal]
+
+hub: hub_ave10_st64 100 640 [zone=normal]
+hub: hub_ave20_st64 200 640 [zone=normal]
+hub: hub_ave30_st64 300 640 [zone=normal]
+hub: hub_ave40_st64 400 640 [zone=normal]
+hub: hub_ave90_st64 900 640 [zone=normal]
+hub: hub_ave100_st64 1000 640 [zone=normal]
+hub: hub_ave110_st64 1100 640 [zone=normal]
+hub: hub_ave120_st64 1200 640 [zone=normal]
+
+hub: hub_ave10_st66 100 660 [zone=normal]
+hub: hub_ave20_st66 200 660 [zone=normal]
+hub: hub_ave30_st66 300 660 [zone=normal]
+hub: hub_ave40_st66 400 660 [zone=normal]
+hub: hub_ave90_st66 900 660 [zone=normal]
+hub: hub_ave100_st66 1000 660 [zone=normal]
+hub: hub_ave110_st66 1100 660 [zone=normal]
+hub: hub_ave120_st66 1200 660 [zone=normal]
+
+hub: hub_ave10_st68 100 680 [zone=normal]
+hub: hub_ave20_st68 200 680 [zone=normal]
+hub: hub_ave30_st68 300 680 [zone=normal]
+hub: hub_ave40_st68 400 680 [zone=normal]
+hub: hub_ave90_st68 900 680 [zone=normal]
+hub: hub_ave100_st68 1000 680 [zone=normal]
+hub: hub_ave110_st68 1100 680 [zone=normal]
+hub: hub_ave120_st68 1200 680 [zone=normal]
+
+hub: hub_ave10_st70 100 700 [zone=normal]
+hub: hub_ave20_st70 200 700 [zone=normal]
+hub: hub_ave30_st70 300 700 [zone=normal]
+hub: hub_ave40_st70 400 700 [zone=normal]
+hub: hub_ave90_st70 900 700 [zone=normal]
+hub: hub_ave100_st70 1000 700 [zone=normal]
+hub: hub_ave110_st70 1100 700 [zone=normal]
+hub: hub_ave120_st70 1200 700 [zone=normal]
+
+hub: hub_ave10_st72 100 720 [zone=normal]
+hub: hub_ave20_st72 200 720 [zone=normal]
+hub: hub_ave30_st72 300 720 [zone=normal]
+hub: hub_ave40_st72 400 720 [zone=normal]
+hub: hub_ave90_st72 900 720 [zone=normal]
+hub: hub_ave100_st72 1000 720 [zone=normal]
+hub: hub_ave110_st72 1100 720 [zone=normal]
+hub: hub_ave120_st72 1200 720 [zone=normal]
+
+hub: hub_ave10_st74 100 740 [zone=normal]
+hub: hub_ave20_st74 200 740 [zone=normal]
+hub: hub_ave30_st74 300 740 [zone=normal]
+hub: hub_ave40_st74 400 740 [zone=normal]
+hub: hub_ave90_st74 900 740 [zone=normal]
+hub: hub_ave100_st74 1000 740 [zone=normal]
+hub: hub_ave110_st74 1100 740 [zone=normal]
+hub: hub_ave120_st74 1200 740 [zone=normal]
+
+hub: hub_ave10_st76 100 760 [zone=normal]
+hub: hub_ave20_st76 200 760 [zone=normal]
+hub: hub_ave30_st76 300 760 [zone=normal]
+hub: hub_ave40_st76 400 760 [zone=normal]
+hub: hub_ave90_st76 900 760 [zone=normal]
+hub: hub_ave100_st76 1000 760 [zone=normal]
+hub: hub_ave110_st76 1100 760 [zone=normal]
+hub: hub_ave120_st76 1200 760 [zone=normal]
+
+# --- Rues 780 à 800 : Harlem Gate (Reconnexion totale au Nord)
+hub: hub_ave10_st78 100 780 [zone=normal]
+hub: hub_ave20_st78 200 780 [zone=normal]
+hub: hub_ave30_st78 300 780 [zone=normal]
+hub: hub_ave40_st78 400 780 [zone=normal]
+hub: hub_ave50_st78 500 780 [zone=normal]
+hub: hub_ave60_st78 600 780 [zone=normal]
+hub: hub_ave70_st78 700 780 [zone=normal]
+hub: hub_ave80_st78 800 780 [zone=normal]
+hub: hub_ave90_st78 900 780 [zone=normal]
+hub: hub_ave100_st78 1000 780 [zone=normal]
+hub: hub_ave110_st78 1100 780 [zone=normal]
+hub: hub_ave120_st78 1200 780 [zone=normal]
+
+hub: hub_ave10_st80 100 800 [zone=normal]
+hub: hub_ave20_st80 200 800 [zone=normal]
+hub: hub_ave30_st80 300 800 [zone=normal]
+hub: hub_ave40_st80 400 800 [zone=normal]
+hub: hub_ave50_st80 500 800 [zone=normal]
+hub: hub_ave60_st80 600 800 [zone=normal]
+hub: hub_ave70_st80 700 800 [zone=normal]
+hub: hub_ave80_st80 800 800 [zone=normal]
+hub: hub_ave90_st80 900 800 [zone=normal]
+hub: hub_ave100_st80 1000 800 [zone=normal]
+hub: hub_ave110_st80 1100 800 [zone=normal]
+hub: hub_ave120_st80 1200 800 [zone=normal]
+
+# --- 3. DIAGONALE DE BROADWAY
+hub: broadway_intersection_A 250 150 [zone=priority color=green]
+hub: broadway_intersection_B 350 350 [zone=priority color=green]
+hub: broadway_intersection_C 450 550 [zone=priority color=green]
+
+# --- 4. ANOMALIES URBAINES
+hub: broken_transformer_east 1100 320 [zone=blocked color=gray]
+hub: broken_subway_west 200 540 [zone=blocked color=gray]
+
+
+# ==============================================================================
+# MAILLAGE DES CONNECTIONS DE NEW YORK (LINKS)
+# ==============================================================================
+
+# Entrées sécurisées
+connection: jfk_airport_transit-battery_park_gate_A
+connection: jfk_airport_transit-battery_park_gate_B
+connection: battery_park_gate_A-hub_ave10_st4
+connection: battery_park_gate_B-hub_ave20_st4
+
+# --- Liens Horizontaux (Rues) ---
+connection: hub_ave10_st4-hub_ave20_st4
+connection: hub_ave20_st4-hub_ave30_st4
+connection: hub_ave30_st4-hub_ave40_st4
+connection: hub_ave40_st4-hub_ave50_st4
+connection: hub_ave50_st4-hub_ave60_st4
+connection: hub_ave60_st4-hub_ave70_st4
+connection: hub_ave70_st4-hub_ave80_st4
+connection: hub_ave80_st4-hub_ave90_st4
+connection: hub_ave90_st4-hub_ave100_st4
+connection: hub_ave100_st4-hub_ave110_st4
+connection: hub_ave110_st4-hub_ave120_st4
+
+connection: hub_ave10_st6-hub_ave20_st6
+connection: hub_ave20_st6-hub_ave30_st6
+connection: hub_ave30_st6-hub_ave40_st6
+connection: hub_ave40_st6-hub_ave50_st6
+connection: hub_ave50_st6-hub_ave60_st6
+connection: hub_ave60_st6-hub_ave70_st6
+connection: hub_ave70_st6-hub_ave80_st6
+connection: hub_ave80_st6-hub_ave90_st6
+connection: hub_ave90_st6-hub_ave100_st6
+connection: hub_ave100_st6-hub_ave110_st6
+connection: hub_ave110_st6-hub_ave120_st6
+
+connection: hub_ave10_st8-hub_ave20_st8
+connection: hub_ave20_st8-hub_ave30_st8
+connection: hub_ave30_st8-hub_ave40_st8
+connection: hub_ave40_st8-hub_ave50_st8
+connection: hub_ave50_st8-hub_ave60_st8
+connection: hub_ave60_st8-hub_ave70_st8
+connection: hub_ave70_st8-hub_ave80_st8
+connection: hub_ave80_st8-hub_ave90_st8
+connection: hub_ave90_st8-hub_ave100_st8
+connection: hub_ave100_st8-hub_ave110_st8
+connection: hub_ave110_st8-hub_ave120_st8
+
+connection: wall_st_10-wall_st_20
+connection: wall_st_20-wall_st_30
+connection: wall_st_30-wall_st_40
+connection: wall_st_40-wall_st_50
+connection: wall_st_50-wall_st_60
+connection: wall_st_60-wall_st_70
+connection: wall_st_70-wall_st_80
+connection: wall_st_80-wall_st_90
+connection: wall_st_90-wall_st_100
+connection: wall_st_100-wall_st_110
+connection: wall_st_110-wall_st_120
+
+connection: hub_ave10_st12-hub_ave20_st12
+connection: hub_ave20_st12-hub_ave30_st12
+connection: hub_ave30_st12-hub_ave40_st12
+connection: hub_ave40_st12-hub_ave50_st12
+connection: hub_ave50_st12-hub_ave60_st12
+connection: hub_ave60_st12-hub_ave70_st12
+connection: hub_ave70_st12-hub_ave80_st12
+connection: hub_ave80_st12-hub_ave90_st12
+connection: hub_ave90_st12-hub_ave100_st12
+connection: hub_ave100_st12-hub_ave110_st12
+connection: hub_ave110_st12-hub_ave120_st12
+
+connection: hub_ave10_st20-hub_ave20_st20
+connection: hub_ave20_st20-hub_ave30_st20
+connection: hub_ave30_st20-hub_ave40_st20
+connection: hub_ave40_st20-hub_ave50_st20
+connection: hub_ave50_st20-hub_ave60_st20
+connection: hub_ave60_st20-hub_ave70_st20
+connection: hub_ave70_st20-hub_ave80_st20
+connection: hub_ave80_st20-hub_ave90_st20
+connection: hub_ave90_st20-hub_ave100_st20
+connection: hub_ave100_st20-hub_ave110_st20
+connection: hub_ave110_st20-hub_ave120_st20
+
+connection: hub_ave10_st30-hub_ave20_st30
+connection: hub_ave20_st30-hub_ave30_st30
+connection: hub_ave30_st30-hub_ave40_st30
+connection: hub_ave40_st30-hub_ave50_st30
+connection: hub_ave50_st30-hub_ave60_st30
+connection: hub_ave60_st30-hub_ave70_st30
+connection: hub_ave70_st30-hub_ave80_st30
+connection: hub_ave80_st30-hub_ave90_st30
+connection: hub_ave90_st30-hub_ave100_st30
+connection: hub_ave100_st30-hub_ave110_st30
+connection: hub_ave110_st30-hub_ave120_st30
+
+connection: hub_ave10_st40-hub_ave20_st40
+connection: hub_ave20_st40-hub_ave30_st40
+connection: hub_ave30_st40-hub_ave40_st40
+connection: hub_ave40_st40-empire_state_hub
+connection: empire_state_hub-hub_ave60_st40
+connection: hub_ave60_st40-grand_central_hub
+connection: grand_central_hub-hub_ave80_st40
+connection: hub_ave80_st40-hub_ave90_st40
+connection: hub_ave90_st40-hub_ave100_st40
+connection: hub_ave100_st40-hub_ave110_st40
+connection: hub_ave110_st40-hub_ave120_st40
+
+connection: hub_ave10_st42-hub_ave20_st42
+connection: hub_ave20_st42-hub_ave30_st42
+connection: hub_ave30_st42-hub_ave40_st42
+connection: hub_ave40_st42-hub_ave50_st42
+connection: hub_ave50_st42-hub_ave60_st42
+connection: hub_ave60_st42-hub_ave70_st42
+connection: hub_ave70_st42-hub_ave80_st42
+connection: hub_ave80_st42-hub_ave90_st42
+connection: hub_ave90_st42-hub_ave100_st42
+connection: hub_ave100_st42-hub_ave110_st42
+connection: hub_ave110_st42-hub_ave120_st42
+
+connection: hub_ave10_st44-hub_ave20_st44
+connection: hub_ave20_st44-times_square_44
+connection: times_square_44-hub_ave40_st44
+connection: hub_ave40_st44-hub_ave50_st44
+connection: hub_ave50_st44-hub_ave60_st44
+connection: hub_ave60_st44-hub_ave70_st44
+
+connection: hub_ave10_st50-hub_ave20_st50
+connection: hub_ave20_st50-hub_ave30_st50
+connection: hub_ave30_st50-hub_ave40_st50
+connection: hub_ave40_st50-hub_ave50_st50
+connection: hub_ave50_st50-hub_ave60_st50
+connection: hub_ave60_st50-hub_ave70_st50
+connection: hub_ave70_st50-hub_ave80_st50
+connection: hub_ave80_st50-hub_ave90_st50
+connection: hub_ave90_st50-hub_ave100_st50
+connection: hub_ave100_st50-hub_ave110_st50
+connection: hub_ave110_st50-hub_ave120_st50
+
+# Contournement obligatoire de Central Park (Est & Ouest)
+connection: hub_ave10_st60-hub_ave20_st60
+connection: hub_ave20_st60-hub_ave30_st60
+connection: hub_ave30_st60-hub_ave40_st60
+connection: hub_ave90_st60-hub_ave100_st60
+connection: hub_ave100_st60-hub_ave110_st60
+connection: hub_ave110_st60-hub_ave120_st60
+
+connection: hub_ave10_st70-hub_ave20_st70
+connection: hub_ave20_st70-hub_ave30_st70
+connection: hub_ave30_st70-hub_ave40_st70
+connection: hub_ave90_st70-hub_ave100_st70
+connection: hub_ave100_st70-hub_ave110_st70
+connection: hub_ave110_st70-hub_ave120_st70
+
+# Fin de la barrière de Central Park (Harlem)
+connection: hub_ave10_st80-hub_ave20_st80
+connection: hub_ave20_st80-hub_ave30_st80
+connection: hub_ave30_st80-hub_ave40_st80
+connection: hub_ave40_st80-hub_ave50_st80
+connection: hub_ave50_st80-hub_ave60_st80
+connection: hub_ave60_st80-hub_ave70_st80
+connection: hub_ave70_st80-hub_ave80_st80
+connection: hub_ave80_st80-hub_ave90_st80
+connection: hub_ave90_st80-hub_ave100_st80
+connection: hub_ave100_st80-hub_ave110_st80
+connection: hub_ave110_st80-hub_ave120_st80
+
+# --- Liens Verticaux (Avenues) ---
+connection: hub_ave10_st4-hub_ave10_st6
+connection: hub_ave10_st6-hub_ave10_st8
+connection: hub_ave10_st8-wall_st_10
+connection: wall_st_10-hub_ave10_st12
+connection: hub_ave10_st12-hub_ave10_st14
+connection: hub_ave10_st14-hub_ave10_st16
+connection: hub_ave10_st16-hub_ave10_st18
+connection: hub_ave10_st18-hub_ave10_st20
+connection: hub_ave10_st20-hub_ave10_st22
+connection: hub_ave10_st22-hub_ave10_st24
+connection: hub_ave10_st24-hub_ave10_st26
+connection: hub_ave10_st26-hub_ave10_st28
+connection: hub_ave10_st28-hub_ave10_st30
+connection: hub_ave10_st30-hub_ave10_st32
+connection: hub_ave10_st32-hub_ave10_st34
+connection: hub_ave10_st34-hub_ave10_st36
+connection: hub_ave10_st36-hub_ave10_st38
+connection: hub_ave10_st38-hub_ave10_st40
+connection: hub_ave10_st40-hub_ave10_st42
+
+# Maillage vertical complet et corrigé pour l'Avenue 60
+connection: hub_ave60_st4-hub_ave60_st6
+connection: hub_ave60_st6-hub_ave60_st8
+connection: hub_ave60_st8-wall_st_60
+connection: wall_st_60-hub_ave60_st12
+connection: hub_ave60_st12-hub_ave60_st14
+connection: hub_ave60_st14-hub_ave60_st16
+connection: hub_ave60_st16-hub_ave60_st18
+connection: hub_ave60_st18-hub_ave60_st20
+connection: hub_ave60_st20-hub_ave60_st22
+connection: hub_ave60_st22-hub_ave60_st24
+connection: hub_ave60_st24-hub_ave60_st26
+connection: hub_ave60_st26-hub_ave60_st28
+connection: hub_ave60_st28-hub_ave60_st30
+connection: hub_ave60_st30-hub_ave60_st32
+connection: hub_ave60_st32-hub_ave60_st34
+connection: hub_ave60_st34-hub_ave60_st36
+connection: hub_ave60_st36-hub_ave60_st38
+connection: hub_ave60_st38-hub_ave60_st40
+connection: hub_ave60_st40-hub_ave60_st42
+
+# Connexions finales vers l'objectif central (Hudson Yard)
+connection: hub_ave60_st42-central_hudson_yard
+connection: hub_ave50_st42-central_hudson_yard
+connection: hub_ave70_st42-central_hudson_yard

@@ -1,0 +1,113 @@
+nb_drones: 50
+
+# Départ et arrivée
+start_hub: start 0 5 [max_drones=50, color=green]
+end_hub: goal 20 5 [max_drones=50, color=red]
+
+# ---------------------------------------------------------------
+# ENTONNOIR INITIAL — tout le monde doit passer par ici (cap=2)
+# ---------------------------------------------------------------
+hub: entonnoir 2 5 [max_drones=2, color=yellow]
+
+# ---------------------------------------------------------------
+# FAUSSE AUTOROUTE — semble rapide, mais débouche sur un cul-de-sac
+# ---------------------------------------------------------------
+hub: fausse_a1 4 8 [max_drones=5, color=cyan]
+hub: fausse_a2 7 8 [max_drones=5, color=cyan]
+hub: fausse_a3 10 8 [max_drones=5, color=cyan]
+hub: fausse_fin 13 8 [max_drones=5, color=cyan]
+hub: cul_de_sac 16 8 [zone=blocked, max_drones=0, color=gray]
+
+# ---------------------------------------------------------------
+# LABYRINTHE CENTRAL — seul vrai chemin, mais tortueux
+# ---------------------------------------------------------------
+hub: laby_a  4 3  [max_drones=1, color=magenta]
+hub: laby_b  5 1  [max_drones=1, color=magenta]
+hub: laby_c  7 0  [max_drones=1, color=magenta]
+hub: laby_d  9 2  [max_drones=1, color=magenta]
+hub: laby_e  8 4  [max_drones=1, color=magenta]
+hub: laby_f  10 3 [max_drones=1, color=magenta]
+hub: laby_g  11 1 [max_drones=1, color=magenta]
+hub: laby_h  13 0 [max_drones=1, color=magenta]
+hub: laby_i  14 2 [max_drones=1, color=magenta]
+hub: laby_j  13 4 [max_drones=1, color=magenta]
+hub: laby_k  15 3 [max_drones=1, color=magenta]
+hub: laby_l  16 1 [max_drones=1, color=magenta]
+hub: laby_m  17 3 [max_drones=1, color=magenta]
+
+# ---------------------------------------------------------------
+# ZONE PIÈGE — prioritaire donc attirante, mais cap=1 et très fréquentée
+# ---------------------------------------------------------------
+hub: piege_1 6 6  [zone=priority, max_drones=1, color=orange]
+hub: piege_2 9 6  [zone=priority, max_drones=1, color=orange]
+hub: piege_3 12 6 [zone=priority, max_drones=1, color=orange]
+hub: piege_4 15 6 [zone=priority, max_drones=1, color=orange]
+
+# ---------------------------------------------------------------
+# ZONE RESTREINTE — coût élevé, mais connexions tentantes
+# ---------------------------------------------------------------
+hub: restricted_a 5 5  [zone=restricted, max_drones=3, color=yellow]
+hub: restricted_b 10 5 [zone=restricted, max_drones=3, color=yellow]
+hub: restricted_c 15 5 [zone=restricted, max_drones=3, color=yellow]
+
+# ---------------------------------------------------------------
+# DERNIER COULOIR — goulot avant l'arrivée
+# ---------------------------------------------------------------
+hub: couloir_final 18 5 [max_drones=2, color=blue]
+
+# ---------------------------------------------------------------
+# CONNEXIONS
+# ---------------------------------------------------------------
+
+# Départ → entonnoir (tout le monde passe ici)
+connection: start-entonnoir
+
+# entonnoir → choix : fausse autoroute ou labyrinthe ou zone restreinte
+connection: entonnoir-fausse_a1
+connection: entonnoir-laby_a
+connection: entonnoir-restricted_a
+
+# Fausse autoroute (cul-de-sac bloqué à la fin)
+connection: fausse_a1-fausse_a2
+connection: fausse_a2-fausse_a3
+connection: fausse_a3-fausse_fin
+connection: fausse_fin-cul_de_sac
+
+# Fausse autoroute → pièges (sorties latérales vers les zones piège)
+connection: fausse_a1-piege_1
+connection: fausse_a2-piege_2
+connection: fausse_a3-piege_3
+connection: fausse_fin-piege_4
+
+# Pièges → restricted (sortie possible mais coûteuse)
+connection: piege_1-restricted_a
+connection: piege_2-restricted_b
+connection: piege_3-restricted_b
+connection: piege_4-restricted_c
+
+# Labyrinthe (seul vrai chemin efficace)
+connection: laby_a-laby_b
+connection: laby_b-laby_c
+connection: laby_c-laby_d
+connection: laby_d-laby_e
+connection: laby_e-laby_f
+connection: laby_f-laby_g
+connection: laby_g-laby_h
+connection: laby_h-laby_i
+connection: laby_i-laby_j
+connection: laby_j-laby_k
+connection: laby_k-laby_l
+connection: laby_l-laby_m
+connection: laby_m-couloir_final
+
+# Zones restreintes interconnectées
+connection: restricted_a-restricted_b
+connection: restricted_b-restricted_c
+connection: restricted_c-couloir_final
+
+# Quelques passerelles labyrinthe ↔ restreint (pour donner de faux espoirs)
+connection: laby_e-restricted_b
+connection: laby_j-restricted_c
+
+# Couloir final → goal
+connection: couloir_final-goal

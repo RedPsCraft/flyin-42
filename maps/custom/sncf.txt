@@ -1,0 +1,106 @@
+# ==============================================================================
+# CONFIGURATION : REGION GRAND EST DRONE NETWORK (ÉCHELLE GÉANTE)
+# ==============================================================================
+nb_drones: 25
+
+# Points d'entrée transfrontaliers (Dépôts de recharge)
+start_hub: luxembourg_border 600 800 [color=green]
+end_hub: basel_euroairport 1100 50 [color=red]
+
+# ==============================================================================
+# 1. LES GRANDS HUBS (LES NOEUDS FERROVIAIRES MAJEURS)
+# ==============================================================================
+hub: strasbourg_central 1100 400 [zone=priority max_drones=30 color=blue]
+hub: metz_ville 600 600 [zone=priority max_drones=20 color=blue]
+hub: nancy_ville 650 450 [zone=priority max_drones=20 color=blue]
+hub: reims_centre 200 600 [zone=normal]
+hub: mulhouse_ville 1000 150 [zone=normal]
+hub: thionville_hub 600 700 [zone=restricted color=yellow]
+hub: epinal_spinal 650 300 [zone=normal]
+hub: troyes_coeur 150 300 [zone=normal]
+hub: charleville_mezieres 200 750 [zone=normal]
+
+# ==============================================================================
+# 2. LES LIGNES ET STATIONS INTERMÉDIAIRES (MAILLAGE X10)
+# ==============================================================================
+
+# --- Ligne du Sillon Lorrain (Nord-Sud : Thionville -> Metz -> Nancy -> Épinal)
+hub: station_hagondange 600 650 [zone=normal]
+hub: station_pont_a_mousson 625 525 [zone=normal]
+hub: station_charmes 650 375 [zone=normal]
+
+# --- Ligne Est-West (Reims -> Metz -> Strasbourg)
+hub: station_meuse_tgv 400 600 [zone=normal]
+hub: station_saverne_tunnel 950 450 [zone=restricted color=yellow]
+
+# --- La Plaine d'Alsace (Strasbourg -> Sélestat -> Colmar -> Mulhouse)
+hub: station_selestat 1100 300 [zone=normal]
+hub: station_colmar_statue 1050 220 [zone=priority color=green]
+
+# --- Ligne 4 / Paris-Troyes-Mulhouse (La ligne des pannes)
+hub: station_chaumont 400 250 [zone=normal]
+hub: station_vesoul_chaos 750 200 [zone=normal]
+
+# --- Descente vers les Ardennes
+hub: station_sedan 300 750 [zone=normal]
+
+
+# ==============================================================================
+# 3. ANOMALIES ET BLOCAGES RIGOLOTS (Pour pimenter les trajectoires)
+# ==============================================================================
+# Sanglier ardennais bloquant les voies
+hub: anomalie_sanglier_ardennes 250 780 [zone=blocked color=gray]
+
+# Feu de signalisation en panne depuis 1994 (Ligne 4)
+hub: panne_signalisation_culmont 500 200 [zone=blocked color=gray]
+
+# Bouchon de frontaliers (Zone ultra-saturée)
+hub: goulot_frontalier_lux 600 750 [zone=restricted max_drones=2 color=yellow]
+
+
+# ==============================================================================
+# MAILLAGE DES RECOURS (CONNECTIONS)
+# ==============================================================================
+
+# Connexions Frontalières / Entrées-Sorties
+connection: luxembourg_border-goulot_frontalier_lux
+connection: goulot_frontalier_lux-thionville_hub
+connection: mulhouse_ville-basel_euroairport
+
+# Le Sillon Lorrain
+connection: thionville_hub-station_hagondange
+connection: station_hagondange-metz_ville
+connection: metz_ville-station_pont_a_mousson
+connection: station_pont_a_mousson-nancy_ville
+connection: nancy_ville-station_charmes
+connection: station_charmes-epinal_spinal
+
+# L'Axe Champagne-Lorraine (Reims -> Metz)
+connection: reims_centre-station_meuse_tgv
+connection: station_meuse_tgv-metz_ville
+
+# Liaison Metz - Nancy - Strasbourg (L'axe de l'Est)
+connection: metz_ville-station_saverne_tunnel
+connection: nancy_ville-station_saverne_tunnel
+connection: station_saverne_tunnel-strasbourg_central
+
+# L'Alsace (Nord-Sud)
+connection: strasbourg_central-station_selestat
+connection: station_selestat-station_colmar_statue
+connection: station_colmar_statue-mulhouse_ville
+
+# Grand Détour par la Ligne 4 (Sud-Ouest)
+connection: reims_centre-troyes_coeur
+connection: troyes_coeur-station_chaumont
+connection: station_chaumont-panne_signalisation_culmont
+connection: station_chaumont-station_vesoul_chaos
+connection: station_vesoul_chaos-mulhouse_ville
+
+# Le Nord-Ardennes et ses dangers
+connection: reims_centre-charleville_mezieres
+connection: charleville_mezieres-anomalie_sanglier_ardennes
+connection: charleville_mezieres-station_sedan
+connection: station_sedan-station_meuse_tgv
+
+# Raccourci Vosgien (Nancy -> Épinal -> Colmar)
+connection: epinal_spinal-station_colmar_statue
