@@ -21,6 +21,9 @@ class Pathfinder:
         return 2 if zone.zone_type == ZoneType.RESTRICTED else 1
 
     def _precompute_distances_to_end(self) -> dict[str, int]:
+        """Calcule la distance réelle minimale depuis chaque zone vers GOAL.
+        Si une zone mène à un cul-de-sac (comme MAZE_TRAP1/2), elle conserve 999999.
+        """
         end_node = next((z.name for z in self.graph.zones.values() if z.is_end), None)
         if not end_node:
             return {}
@@ -29,9 +32,12 @@ class Pathfinder:
         dist[end_node] = 0
         queue = [end_node]
         
+        # Le BFS inversé doit respecter les zones bloquées du graphe
         while queue:
             curr = queue.pop(0)
             for nb in self._adj[curr]:
+                if self.graph.zones[nb].zone_type == ZoneType.BLOCKED:
+                    continue
                 if dist[nb] == 999999:
                     dist[nb] = dist[curr] + 1
                     queue.append(nb)
@@ -76,6 +82,10 @@ class Pathfinder:
                     for v in self._adj[u]:
                         v_zone = self.graph.zones[v]
                         if v_zone.zone_type == ZoneType.BLOCKED:
+                            continue
+
+                        # Sécurité : ignorer les zones isolées/inaccessibles à GOAL
+                        if self._dist_to_end.get(v, 999999) >= 999999 and not v_zone.is_end:
                             continue
 
                         dur = self._get_zone_duration(v)
@@ -130,17 +140,31 @@ class Pathfinder:
 
     def find_path(self, start: str, end: str, blocked_zones: set[str], zone_traffic: dict = None) -> list[str]:
         counter = 0
-        queue = [(0, counter, start, [])]
+        queue = [(0, counter, start, [start])]
         vis = set()
+        
         while queue:
             t, _, n, p = heapq.heappop(queue)
-            if n in vis or n in blocked_zones: 
-                continue
-            vis.add(n)
+            
             if n == end: 
-                return p + [n]
+                return p
+                
+            state_key = n
+            if state_key in vis: 
+                continue
+            vis.add(state_key)
+
             for nb in self._adj[n]:
-                if self.graph.zones[nb].zone_type != ZoneType.BLOCKED:
-                    counter += 1
-                    queue.append((t + self._get_zone_duration(nb), counter, nb, p + [nb]))
+                if nb in blocked_zones:
+                    continue
+                if self.graph.zones[nb].zone_type == ZoneType.BLOCKED:
+                    continue
+                
+                # Interdire d'aller dans un cul-de-sac connu sans issue
+                if self._dist_to_end.get(nb, 999999) >= 999999 and not self.graph.zones[nb].is_end:
+                    continue
+
+                counter += 1
+                heapq.heappush(queue, (t + self._get_zone_duration(nb), counter, nb, p + [nb]))
+                
         return []

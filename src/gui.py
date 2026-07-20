@@ -16,7 +16,7 @@ class DroneGUI:
         self.next_turn_delay = 100
         
         self.root = tk.Tk()
-        self.root.title("🛸 Fly-in : High-Performance Drone Control Center")
+        self.root.title("Fly-in : High-Performance Drone Control Center")
         self.root.configure(bg="#1a1c24")
         
         try:
@@ -30,7 +30,7 @@ class DroneGUI:
         self.control_frame = tk.Frame(self.root, bg="#1a1c24")
         self.control_frame.pack(side=tk.BOTTOM, fill=tk.X, pady=15)
         
-        self.canvas = tk.Canvas(self.root, bg="#111319", highlightthickness=0)
+        self.canvas = tk.Canvas(self.root, bg="#1E1E20", highlightthickness=0)
         self.canvas.pack(fill=tk.BOTH, expand=True, padx=15, pady=15)
         
         self.root.update()
@@ -123,7 +123,7 @@ class DroneGUI:
             zone_b = self.graph.zones[conn.zone_b]
             x1, y1 = self._get_canvas_coords(*zone_a.coordinates)
             x2, y2 = self._get_canvas_coords(*zone_b.coordinates)
-            self.canvas.create_line(x1, y1, x2, y2, fill="#2c313d", width=3)
+            self.canvas.create_line(x1, y1, x2, y2, fill="#b9bcc2", width=3)
 
     def _draw_zones(self) -> None:
         r = 24  
@@ -248,7 +248,7 @@ class DroneGUI:
             t_id = self.drone_text_ids.get(name)
             if c_id:
                 self.canvas.coords(c_id, start_coords[0] - r_drone, start_coords[1] - r_drone, start_coords[0] + r_drone, start_coords[1] + r_drone)
-                self.canvas.itemconfig(c_id, state="hidden") # Cacher au reset
+                self.canvas.itemconfig(c_id, state="hidden")
             if t_id:
                 self.canvas.coords(t_id, start_coords[0], start_coords[1])
                 self.canvas.itemconfig(t_id, state="hidden")
